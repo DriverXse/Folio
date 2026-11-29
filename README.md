@@ -2,8 +2,6 @@
 
 Folio is a local-first workspace for solo IT consultants, from first inquiry and proposal through work logs, verification, handover, and billing support. The 30-Day IT Reset is an optional starting template; a one-day or custom engagement works too.
 
-**Windows x64 preview 2.0.0-preview.2.** The preview passed 21 service tests and three end-to-end browser scenarios on Windows 11. A separate clean Windows machine without Python has not been tested. Back up existing data before upgrading.
-
 ## Requirements
 
 - Windows x64 and CPython 3.13 with pip and the Windows Python launcher.
