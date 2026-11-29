@@ -1,0 +1,10 @@
+{% extends 'base.html' %}{% block body %}
+<a class="skip" href="#workspace">Skip to workspace</a>
+<div class="layout"><aside class="sidebar"><a class="brand" href="/"><i class="book" aria-hidden="true"></i>Folio</a>
+{% if eng %}<label class="switch"><small>Working client</small><select aria-label="Switch client and engagement" data-switch>{% for item in items %}<option value="/e/{{item.id}}/Overview" {% if item.id==eng.id %}selected{% endif %}>{{item.client_name}}{% if items|selectattr('client','equalto',item.client)|list|length>1 %} · {{item.code}}{% endif %}</option>{% endfor %}</select></label>{% endif %}
+<nav class="side-nav" aria-label="Workspace"><a href="/directory">Directory</a>{% if workspace_admin %}<a href="/practice">Practice</a>{% if eng %}<a href="/practice/time/{{eng.id}}">Time &amp; billing</a>{% endif %}{% endif %}<a href="/clients" class="{{'current' if not eng}}">Clients</a>{% if eng %}<a href="/e/{{eng.id}}/Overview" class="{{'current' if view != 'Templates'}}">Engagements</a><a class="{{'current' if view=='Templates'}}" href="/e/{{eng.id}}/Templates">Templates</a>{% endif %}</nav>
+{% if eng %}<div class="side-context"><p class="eyebrow">Current engagement</p><strong>{{eng.name}}</strong><small>{{eng.code}}</small></div>{% endif %}
+<div class="account"><span class="avatar">{{g.user.name.split()[0][0]}}{{g.user.name.split()[-1][0]}}</span><div><strong>{{g.user.name}}</strong><small>{{eng.role if eng else 'Workspace user'}}</small></div><form method="post" action="/logout"><input type="hidden" name="_csrf" value="{{g.csrf}}"><button class="logout" title="Sign out" aria-label="Sign out">↪</button></form></div>
+</aside><main id="workspace" class="workspace"><nav class="compact-nav" aria-label="Mobile workspace"><a href="/directory">Directory</a> {% if workspace_admin %}<a href="/practice">Practice</a> {% if eng %}<a href="/practice/time/{{eng.id}}">Time &amp; billing</a>{% endif %}{% endif %}</nav>{% block workspace %}{% endblock %}</main></div>{% endblock %}
+
+

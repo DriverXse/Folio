@@ -1,0 +1,4 @@
+{% extends 'shell.html' %}{% block workspace %}<p>{{eng.client_name}} · {{eng.code}}</p><h1>Finalized documents</h1><p>{{eng.name}}</p><form method="post"><input type="hidden" name="_request" value="{{uid()}}"><input type="hidden" name="_csrf" value="{{g.csrf}}"><label>Customer report<select name="type">{% for t in reports %}<option>{{t}}</option>{% endfor %}</select></label><button class="primary">Finalize customer copy</button></form>{% for r in rows %}<section><h2>{{r.kind}} #{{r.id}}</h2><p>{{r.created}}</p>{% for fmt in ('html','pdf','csv','json') %}<a class="btn" href="/documents/{{eng.id}}/{{r.id}}/{{fmt}}">{{fmt|upper}}</a>{% endfor %}</section>{% else %}<p>No finalized copies for this engagement.</p>{% endfor %}{% if available %}<a class="btn" href="/documents/{{eng.id}}/package">Export {{eng.client_name}} handover package</a>{% endif %}{% endblock %}
+
+
+

@@ -1,0 +1,13 @@
+CREATE TABLE clients(id INTEGER PRIMARY KEY, name TEXT NOT NULL UNIQUE);
+CREATE TABLE users(id INTEGER PRIMARY KEY, username TEXT NOT NULL UNIQUE COLLATE NOCASE, name TEXT NOT NULL, password TEXT NOT NULL);
+CREATE TABLE engagements(id INTEGER PRIMARY KEY, client INTEGER NOT NULL REFERENCES clients, name TEXT NOT NULL, scope TEXT NOT NULL, outcome TEXT NOT NULL, lead TEXT NOT NULL, locations TEXT NOT NULL, start TEXT NOT NULL, end TEXT NOT NULL, code TEXT NOT NULL UNIQUE, sections TEXT NOT NULL DEFAULT '[]');
+CREATE TABLE grants(user INTEGER NOT NULL REFERENCES users, engagement INTEGER NOT NULL REFERENCES engagements, role TEXT NOT NULL CHECK(role IN ('Client owner','Approver','Operator','Temporary consultant')), PRIMARY KEY(user,engagement));
+CREATE TABLE steps(id INTEGER PRIMARY KEY, engagement INTEGER NOT NULL REFERENCES engagements, title TEXT NOT NULL, kind TEXT NOT NULL, detail TEXT NOT NULL, location TEXT NOT NULL, routine TEXT NOT NULL, owner TEXT NOT NULL, original TEXT NOT NULL, due TEXT NOT NULL, status TEXT NOT NULL, position INTEGER NOT NULL, depends INTEGER REFERENCES steps, fallback TEXT NOT NULL, revision INTEGER NOT NULL DEFAULT 1);
+CREATE TABLE entries(id INTEGER PRIMARY KEY, engagement INTEGER NOT NULL REFERENCES engagements, kind TEXT NOT NULL, actor INTEGER NOT NULL REFERENCES users, created TEXT NOT NULL, payload TEXT NOT NULL);
+CREATE INDEX entries_engagement ON entries(engagement,id);
+CREATE INDEX steps_engagement ON steps(engagement,position);
+CREATE TABLE blueprints(id INTEGER PRIMARY KEY, user INTEGER NOT NULL REFERENCES users, structure TEXT NOT NULL);
+CREATE TABLE requests(user INTEGER NOT NULL REFERENCES users, token TEXT NOT NULL, result TEXT NOT NULL, PRIMARY KEY(user,token));
+CREATE TABLE settings(key TEXT PRIMARY KEY,value TEXT NOT NULL);
+CREATE TABLE starter_edits(engagement INTEGER NOT NULL REFERENCES engagements,name TEXT NOT NULL,body TEXT NOT NULL,PRIMARY KEY(engagement,name));
+PRAGMA user_version=1;

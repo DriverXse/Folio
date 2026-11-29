@@ -1,0 +1,5 @@
+{% extends 'base.html' %}{% block body %}<main class="report"><nav class="report-tools"><a href="{{url_for('time',e=e)}}">Back to time</a></nav><h1>Review billing statement</h1>
+<p>{{doc.customer.name}} · {{doc.name}} · {{doc.first}} to {{doc.last}}</p><p>{{doc.minutes}} minutes · Labor {{doc.labor|amount}} · Expenses {{doc.expenses|amount}} · Total {{doc.total|amount}} {{doc.currency}} before any tax</p>
+{% for r in doc.records %}<div class="row">{{r.day}} · {{r.label}} · {{('%d minutes'|format(r.minutes)) if r.kind=='Work' else (r.cents|amount)}}</div>{% endfor %}
+<form method="post" action="{{url_for('time',e=e)}}"><input type="hidden" name="_request" value="{{uid()}}"><input type="hidden" name="_csrf" value="{{g.csrf}}"><input type="hidden" name="review_hash" value="{{review_hash}}">{% for k,v in choices.items() if k not in ('_csrf','_request','review_hash') %}<input type="hidden" name="{{k}}" value="{{v}}">{% endfor %}<p>Saving locks these entries to this statement so they are not included twice.</p><button class="primary">Save statement</button></form></main>{% endblock %}
+

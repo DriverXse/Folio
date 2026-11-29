@@ -1,0 +1,4 @@
+# Optional folio.py administrative CLI configuration. The bundled .cmd launcher
+# uses its own data directory. Pass --port to Start Folio.cmd for another port.
+database = "data/folio.sqlite3"
+port = 18766

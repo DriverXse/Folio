@@ -1,0 +1,5 @@
+{% extends 'base.html' %}{% block title %}{{doc.client}} · {{doc.report}} report · Folio{% endblock %}{% block body %}
+<main class="report"><nav class="report-tools"><a href="/e/{{e}}/Reports">← Reports</a><div>{% for fmt in ['json','csv'] %}<a class="btn" href="{{url_for('preview',e=e,type=doc.report,audience=doc.audience,format=fmt)}}">{{fmt|upper}}</a>{% endfor %}<button class="primary" data-print>Print / PDF</button></div></nav>
+{% if doc.sender and doc.sender.logo %}<img class="practice-logo" src="{{doc.sender.logo}}" alt="">{% endif %}<p class="eyebrow">{{doc.audience}} · {{doc.report}} report</p><h1>{{doc.engagement}}</h1><p class="byline">{{doc.client}} · {{doc.code}}</p>
+{% for heading,rows in doc.sections.items() %}<section><h2>{{heading}}</h2>{% for row in rows %}<dl class="report-row">{% for k,v in row.items() %}<dt>{{k}}</dt><dd>{% if doc.audience=='Internal' and k=='Approved evidence link (internal)' %}<a href="{{v}}" rel="noreferrer">{{v}}</a>{% else %}{{v}}{% endif %}</dd>{% endfor %}</dl>{% endfor %}</section>{% endfor %}</main>{% endblock %}
+
